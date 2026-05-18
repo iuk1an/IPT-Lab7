@@ -25,6 +25,8 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build with Gradle
+        env:
+          MY_SECRET_KEY: ${{ secrets.MY_SECRET_KEY }}
         run: ./gradlew build
 
       - name: Run backend tests
@@ -33,6 +35,8 @@ jobs:
         run: ./gradlew test
 
       - name: Generate JaCoCo coverage report
+        env:
+          MY_SECRET_KEY: ${{ secrets.MY_SECRET_KEY }}
         run: ./gradlew jacocoTestReport
 
       - name: Upload JaCoCo report
